@@ -87,6 +87,7 @@ reviews_df.write.mode("overwrite").parquet("Files/ShoppingMart_Gold_Reviews/Shop
 
 Orders_df = spark.read.parquet("Files/ShoppingMart_Silver_Orders/ShoppingMart_customers_orderdata")
 Orders_df.write.mode("overwrite").parquet("Files/ShoppingMart_Gold_Orders/ShoppingMart_customers_orderdata")
+display(Orders_df)
 
 # METADATA ********************
 
