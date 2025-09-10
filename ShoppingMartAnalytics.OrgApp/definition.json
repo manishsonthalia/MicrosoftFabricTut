@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/orgapp/definition/orgAppDefinition/1.0.0/schema.json",
+  "settings": {},
+  "elements": [
+    {
+      "elementType": "item",
+      "elementId": "e6bb816a-e56e-431d-8b7e-d0d3c0066937",
+      "itemType": "Report",
+      "itemLogicalId": "ccfa1561-0624-81c3-407b-424aa2df2537",
+      "displayName": "ShoppingMart_Analytics_LT_KPI"
+    },
+    {
+      "elementType": "item",
+      "elementId": "e64c6f11-4014-4caf-b31d-85cd7e8b3e95",
+      "itemType": "SemanticModel",
+      "itemLogicalId": "f478ca01-9271-9069-4d84-f235bec7d5ce",
+      "displayName": "e6bb816a-e56e-431d-8b7e-d0d3c0066937"
+    }
+  ]
+}
