@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "ShoppingMart_BronzeLayer"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4469f0aa-6f06-958c-4258-0ffc81f2cb4f"
+  }
+}

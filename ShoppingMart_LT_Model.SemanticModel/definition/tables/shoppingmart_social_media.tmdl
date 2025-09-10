@@ -1,0 +1,44 @@
+table shoppingmart_social_media
+	lineageTag: 07b2868d-9ea0-4eca-8526-a1865af6883a
+	sourceLineageTag: [dbo].[shoppingmart_social_media]
+
+	column platform
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4047a818-4f4e-483e-9fe6-cfc4d13dc203
+		sourceLineageTag: platform
+		summarizeBy: none
+		sourceColumn: platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dcaf8388-5650-44b8-b8fb-53814e6c43df
+		sourceLineageTag: sentiment
+		summarizeBy: none
+		sourceColumn: sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 2317c494-2916-4205-9442-d8c71a4e2abf
+		sourceLineageTag: count
+		summarizeBy: sum
+		sourceColumn: count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition shoppingmart_social_media = entity
+		mode: directLake
+		source
+			entityName: shoppingmart_social_media
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

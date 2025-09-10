@@ -1,0 +1,12 @@
+relationship b0bc4716-0c81-fa38-f834-eb4e26f0f3dd
+	fromColumn: shoppingmart_customers_orderdata.ProductID
+	toColumn: shoppingmart_gold_reviews.Product_id
+
+relationship 7480ad48-c922-648e-4516-3d35be1c0271
+	fromColumn: shoppingmart_customers_orderdata.CustomerID
+	toColumn: shoppingmart_web_logs.user_id
+
+relationship 0f0d9dbc-8c0f-d484-098b-6259fadd4682
+	fromColumn: shoppingmart_customers_orderdata.OrderDate
+	toColumn: DateTable.Date
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "ShoppingMart_MasterPipeline"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "25bacec7-5c1e-89dd-4717-d288c98b75d0"
+  }
+}

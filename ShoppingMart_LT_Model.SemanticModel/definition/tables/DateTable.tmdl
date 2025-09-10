@@ -1,0 +1,118 @@
+table DateTable
+	lineageTag: 0ce2dad6-4fe6-4694-9db7-be1f625bb2a0
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: c6291481-0a6f-4dad-b9d0-8156697d6631
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: bd91f674-9f29-4c76-a0ee-307dfe387e53
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 47e388c3-31ef-44ab-ae10-7a32e9f87bc4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: ba739b4c-eae1-471f-ae84-9e8a394d2783
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short'
+		lineageTag: c51811e1-dcbf-42cb-9685-ec2fcb1c8921
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Short]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 7cd81116-8a8a-4221-891b-e50fe5617e3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 02a01e8b-9a9d-4fb9-a19e-8c62c28d0043
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Short'
+		lineageTag: 887989e7-7744-4a18-9d9d-07fa5c915c30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday Short]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: a9838ded-ef61-42bf-89b5-be4b68529a01
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		lineageTag: a7a26d2b-0d73-4ff8-9b28-65c3691ea0c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Number'
+		formatString: 0
+		lineageTag: e0e251d7-4061-4f4c-b020-c76d26d5e0c9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(Date(2022,1,1),Date(2024,12,31)),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month", FORMAT([Date],"MMMM"),
+				    "Month Short", FORMAT([Date],"MMM"),
+				    "Quarter", "Q" & FORMAT([Date],"Q"),
+				    "Weekday", FORMAT([Date],"dddd"),
+				    "Weekday Short", FORMAT([Date],"ddd"),
+				    "Day", DAY([Date]),
+				    "YearMonth", FORMAT([Date],"YYYY-MM"),
+				    "Quarter Number", QUARTER([Date])
+				)
+
+	annotation PBI_Id = e67ef841eda14eb3953eaad19c0caf47
+
